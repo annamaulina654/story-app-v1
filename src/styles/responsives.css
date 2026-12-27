@@ -49,7 +49,7 @@
     width: auto;
   }
 
-    .home-layout {
+  .home-layout {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     align-items: start;

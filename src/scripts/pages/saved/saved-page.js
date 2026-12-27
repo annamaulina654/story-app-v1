@@ -1,11 +1,11 @@
-import Swal from 'sweetalert2';
-import Database from '../../data/database';
-import { syncOutbox } from '../../utils/sync';
-import SavedPresenter from './saved-presenter';
+import Swal from "sweetalert2";
+import Database from "../../data/database";
+import { syncOutbox } from "../../utils/sync";
+import SavedPresenter from "./saved-presenter";
 import {
   generateSavedStoryItemTemplate,
   generateOutboxItemTemplate,
-} from '../../templates';
+} from "../../templates";
 
 export default class SavedPage {
   #presenter = null;
@@ -59,53 +59,63 @@ export default class SavedPage {
   }
 
   async afterRender() {
-    this.#presenter = new SavedPresenter({ view: this, dbModel: Database, syncOutbox });
+    this.#presenter = new SavedPresenter({
+      view: this,
+      dbModel: Database,
+      syncOutbox,
+    });
 
-    const controls = document.getElementById('saved-controls');
-    controls.addEventListener('submit', (event) => event.preventDefault());
-    ['input', 'change'].forEach((type) =>
-      controls.addEventListener(type, () => this.#presenter.showStories(this.getControls())),
+    const controls = document.getElementById("saved-controls");
+    controls.addEventListener("submit", (event) => event.preventDefault());
+    ["input", "change"].forEach((type) =>
+      controls.addEventListener(type, () =>
+        this.#presenter.showStories(this.getControls()),
+      ),
     );
 
-    document.getElementById('saved-list').addEventListener('click', (event) => {
-      const button = event.target.closest('.delete-saved-button');
+    document.getElementById("saved-list").addEventListener("click", (event) => {
+      const button = event.target.closest(".delete-saved-button");
       if (button) this.#presenter.deleteStory(button.dataset.storyid);
     });
 
-    document.getElementById('outbox-list').addEventListener('click', (event) => {
-      const button = event.target.closest('.delete-outbox-button');
-      if (button) this.#presenter.deleteOutbox(Number(button.dataset.tempid));
-    });
+    document
+      .getElementById("outbox-list")
+      .addEventListener("click", (event) => {
+        const button = event.target.closest(".delete-outbox-button");
+        if (button) this.#presenter.deleteOutbox(Number(button.dataset.tempid));
+      });
 
     document
-      .getElementById('sync-now-button')
-      .addEventListener('click', () => this.#presenter.syncNow());
+      .getElementById("sync-now-button")
+      .addEventListener("click", () => this.#presenter.syncNow());
 
-    document.addEventListener('outbox-synced', this.#onSynced);
-    window.addEventListener('hashchange', () => this.#cleanup(), { once: true });
+    document.addEventListener("outbox-synced", this.#onSynced);
+    window.addEventListener("hashchange", () => this.#cleanup(), {
+      once: true,
+    });
 
     await this.#presenter.loadAll();
   }
 
   #cleanup() {
-    document.removeEventListener('outbox-synced', this.#onSynced);
+    document.removeEventListener("outbox-synced", this.#onSynced);
     this.#previewUrls.forEach((url) => URL.revokeObjectURL(url));
     this.#previewUrls = [];
   }
 
   getControls() {
     return {
-      query: document.getElementById('saved-search').value,
-      sort: document.getElementById('saved-sort').value,
-      filter: document.getElementById('saved-filter').value,
+      query: document.getElementById("saved-search").value,
+      sort: document.getElementById("saved-sort").value,
+      filter: document.getElementById("saved-filter").value,
     };
   }
 
   renderStories(stories, total) {
-    document.getElementById('saved-count').textContent =
+    document.getElementById("saved-count").textContent =
       `${stories.length} dari ${total} cerita ditampilkan`;
 
-    const list = document.getElementById('saved-list');
+    const list = document.getElementById("saved-list");
     if (total === 0) {
       list.innerHTML = `
         <div class="empty-state">
@@ -124,53 +134,53 @@ export default class SavedPage {
       return;
     }
 
-    list.innerHTML = stories.map(generateSavedStoryItemTemplate).join('');
+    list.innerHTML = stories.map(generateSavedStoryItemTemplate).join("");
   }
 
   renderOutbox(items) {
     this.#previewUrls.forEach((url) => URL.revokeObjectURL(url));
     this.#previewUrls = [];
 
-    const section = document.getElementById('outbox-section');
+    const section = document.getElementById("outbox-section");
     section.hidden = items.length === 0;
 
-    document.getElementById('outbox-list').innerHTML = items
+    document.getElementById("outbox-list").innerHTML = items
       .map((item) => {
-        let photoPreviewUrl = '';
+        let photoPreviewUrl = "";
         if (item.photo) {
           photoPreviewUrl = URL.createObjectURL(item.photo);
           this.#previewUrls.push(photoPreviewUrl);
         }
         return generateOutboxItemTemplate({ ...item, photoPreviewUrl });
       })
-      .join('');
+      .join("");
   }
 
   async confirmDelete() {
     const { isConfirmed } = await Swal.fire({
-      icon: 'warning',
-      title: 'Hapus cerita ini?',
-      text: 'Cerita akan dihapus dari penyimpanan perangkat.',
+      icon: "warning",
+      title: "Hapus cerita ini?",
+      text: "Cerita akan dihapus dari penyimpanan perangkat.",
       showCancelButton: true,
-      confirmButtonText: 'Hapus',
-      cancelButtonText: 'Batal',
-      confirmButtonColor: '#bf2636',
+      confirmButtonText: "Hapus",
+      cancelButtonText: "Batal",
+      confirmButtonColor: "#bf2636",
     });
     return isConfirmed;
   }
 
   showOfflineInfo() {
     Swal.fire({
-      icon: 'info',
-      title: 'Masih offline',
-      text: 'Sambungkan perangkat ke internet terlebih dahulu.',
+      icon: "info",
+      title: "Masih offline",
+      text: "Sambungkan perangkat ke internet terlebih dahulu.",
     });
   }
 
   showSyncFailed(count) {
     Swal.fire({
-      icon: 'error',
-      title: 'Sinkronisasi Gagal',
+      icon: "error",
+      title: "Sinkronisasi Gagal",
       text: `${count} cerita belum terkirim. Silakan coba lagi.`,
     });
   }

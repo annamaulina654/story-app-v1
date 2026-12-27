@@ -1,8 +1,8 @@
-import Swal from 'sweetalert2';
-import Database from '../data/database';
-import { storeNewStory } from '../data/api';
-import { getAccessToken } from './auth';
-import { ACCESS_TOKEN_KEY } from '../config';
+import Swal from "sweetalert2";
+import Database from "../data/database";
+import { storeNewStory } from "../data/api";
+import { getAccessToken } from "./auth";
+import { ACCESS_TOKEN_KEY } from "../config";
 
 const RETRY_INTERVAL = 30000;
 let isSyncing = false;
@@ -39,7 +39,7 @@ export async function syncOutbox({ silent = false } = {}) {
           failed += 1;
         }
       } catch (error) {
-        console.error('syncOutbox: error:', error);
+        console.error("syncOutbox: error:", error);
         failed += 1;
       }
     }
@@ -48,13 +48,15 @@ export async function syncOutbox({ silent = false } = {}) {
   }
 
   if (sent > 0) {
-    document.dispatchEvent(new CustomEvent('outbox-synced', { detail: { sent, failed } }));
+    document.dispatchEvent(
+      new CustomEvent("outbox-synced", { detail: { sent, failed } }),
+    );
 
     if (!silent) {
       Swal.fire({
         toast: true,
-        position: 'top-end',
-        icon: 'success',
+        position: "top-end",
+        icon: "success",
         title: `${sent} cerita offline berhasil disinkronkan`,
         showConfirmButton: false,
         timer: 3000,
@@ -69,7 +71,7 @@ export function setupAutoSync() {
   const token = getAccessToken();
   if (token) Database.setMeta(ACCESS_TOKEN_KEY, token).catch(console.error);
 
-  window.addEventListener('online', () => {
+  window.addEventListener("online", () => {
     syncOutbox();
   });
 

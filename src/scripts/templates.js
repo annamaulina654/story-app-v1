@@ -182,17 +182,25 @@ export function generateUnsubscribeButtonTemplate() {
   `;
 }
 
-export function escapeHtml(value = '') {
+export function escapeHtml(value = "") {
   return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-export function generateSavedStoryItemTemplate({ id, name, description, photoUrl, createdAt, lat, lon }) {
-  const dateFormatted = showFormattedDate(createdAt, 'id-ID');
+export function generateSavedStoryItemTemplate({
+  id,
+  name,
+  description,
+  photoUrl,
+  createdAt,
+  lat,
+  lon,
+}) {
+  const dateFormatted = showFormattedDate(createdAt, "id-ID");
 
   return `
     <article tabindex="0" class="story-item" data-storyid="${escapeHtml(id)}">
@@ -203,7 +211,7 @@ export function generateSavedStoryItemTemplate({ id, name, description, photoUrl
         <div class="story-item__avatar">${escapeHtml(name.charAt(0).toUpperCase())}</div>
         <div class="story-item__author-info">
           <h2 class="story-item__name">${escapeHtml(name)}</h2>
-          <span class="story-item__date">${dateFormatted}${lat && lon ? ' <i class="fas fa-map-marker-alt" aria-label="Memiliki lokasi"></i>' : ''}</span>
+          <span class="story-item__date">${dateFormatted}${lat && lon ? ' <i class="fas fa-map-marker-alt" aria-label="Memiliki lokasi"></i>' : ""}</span>
         </div>
       </div>
       <div class="story-item__body">
@@ -219,19 +227,24 @@ export function generateSavedStoryItemTemplate({ id, name, description, photoUrl
   `;
 }
 
-export function generateOutboxItemTemplate({ tempId, description, createdAt, photoPreviewUrl }) {
+export function generateOutboxItemTemplate({
+  tempId,
+  description,
+  createdAt,
+  photoPreviewUrl,
+}) {
   return `
     <article class="story-item story-item--pending" data-tempid="${tempId}">
       ${
         photoPreviewUrl
           ? `<div class="story-item__image-container"><img class="story-item__image" src="${photoPreviewUrl}" alt="Pratinjau foto cerita yang belum terkirim"></div>`
-          : ''
+          : ""
       }
       <div class="story-item__header">
         <div class="story-item__avatar"><i class="fas fa-clock"></i></div>
         <div class="story-item__author-info">
           <h2 class="story-item__name">Menunggu koneksi</h2>
-          <span class="story-item__date">${showFormattedDate(createdAt, 'id-ID')}</span>
+          <span class="story-item__date">${showFormattedDate(createdAt, "id-ID")}</span>
         </div>
       </div>
       <div class="story-item__body">

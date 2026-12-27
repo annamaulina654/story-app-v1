@@ -141,9 +141,5 @@
   "lang": "id",
   "dir": "ltr",
   "orientation": "any",
-  "categories": [
-    "social",
-    "lifestyle",
-    "photo"
-  ]
+  "categories": ["social", "lifestyle", "photo"]
 }

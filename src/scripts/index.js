@@ -9,8 +9,8 @@ import "../styles/responsives.css";
 
 import App from "./pages/app";
 import Camera from "./utils/camera";
-import { registerServiceWorker } from './utils';
-import { setupAutoSync } from './utils/sync';
+import { registerServiceWorker } from "./utils";
+import { setupAutoSync } from "./utils/sync";
 
 document.addEventListener("DOMContentLoaded", async () => {
   const app = new App({

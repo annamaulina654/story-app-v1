@@ -7,13 +7,13 @@ import {
   generateUnauthenticatedNavigationListTemplate,
   generateUnsubscribeButtonTemplate,
 } from "../templates";
-import { isServiceWorkerAvailable } from '../utils';
+import { isServiceWorkerAvailable } from "../utils";
 import { getAccessToken } from "../utils/auth";
 import {
   isCurrentPushSubscriptionAvailable,
   subscribe,
   unsubscribe,
-} from '../utils/notification-helper';
+} from "../utils/notification-helper";
 
 class App {
   #content = null;
@@ -117,28 +117,34 @@ class App {
   }
 
   async #setupPushNotification() {
-    const pushNotificationTools = document.getElementById('push-notification-tools');
+    const pushNotificationTools = document.getElementById(
+      "push-notification-tools",
+    );
     if (!pushNotificationTools) return;
 
     const isSubscribed = await isCurrentPushSubscriptionAvailable();
- 
+
     if (isSubscribed) {
       pushNotificationTools.innerHTML = generateUnsubscribeButtonTemplate();
-      document.getElementById('unsubscribe-button').addEventListener('click', () => {
-        unsubscribe().finally(() => {
+      document
+        .getElementById("unsubscribe-button")
+        .addEventListener("click", () => {
+          unsubscribe().finally(() => {
+            this.#setupPushNotification();
+          });
+        });
+
+      return;
+    }
+
+    pushNotificationTools.innerHTML = generateSubscribeButtonTemplate();
+    document
+      .getElementById("subscribe-button")
+      .addEventListener("click", () => {
+        subscribe().finally(() => {
           this.#setupPushNotification();
         });
       });
- 
-      return;
-    }
- 
-    pushNotificationTools.innerHTML = generateSubscribeButtonTemplate();
-    document.getElementById('subscribe-button').addEventListener('click', () => {
-      subscribe().finally(() => {
-        this.#setupPushNotification();
-      });
-    });
   }
 
   async renderPage() {

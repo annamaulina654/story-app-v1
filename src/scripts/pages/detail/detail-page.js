@@ -55,7 +55,9 @@ export default class DetailPage {
 
       const coordinate = [lat, lon];
       const markerOptions = { alt: `Lokasi cerita ${name}` };
-      const popupOptions = { content: `Lokasi cerita <b>${escapeHtml(name)}</b>` };
+      const popupOptions = {
+        content: `Lokasi cerita <b>${escapeHtml(name)}</b>`,
+      };
 
       this.#map.addMarker(coordinate, markerOptions, popupOptions);
     } catch (error) {

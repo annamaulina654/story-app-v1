@@ -1,18 +1,21 @@
-import { openDB } from 'idb';
+import { openDB } from "idb";
 
-const DATABASE_NAME = 'storyapp-db';
+const DATABASE_NAME = "storyapp-db";
 const DATABASE_VERSION = 1;
-const SAVED_STORE = 'saved-stories';
-const OUTBOX_STORE = 'outbox';
-const META_STORE = 'meta';
+const SAVED_STORE = "saved-stories";
+const OUTBOX_STORE = "outbox";
+const META_STORE = "meta";
 
 const dbPromise = openDB(DATABASE_NAME, DATABASE_VERSION, {
   upgrade(database) {
     if (!database.objectStoreNames.contains(SAVED_STORE)) {
-      database.createObjectStore(SAVED_STORE, { keyPath: 'id' });
+      database.createObjectStore(SAVED_STORE, { keyPath: "id" });
     }
     if (!database.objectStoreNames.contains(OUTBOX_STORE)) {
-      database.createObjectStore(OUTBOX_STORE, { keyPath: 'tempId', autoIncrement: true });
+      database.createObjectStore(OUTBOX_STORE, {
+        keyPath: "tempId",
+        autoIncrement: true,
+      });
     }
     if (!database.objectStoreNames.contains(META_STORE)) {
       database.createObjectStore(META_STORE);
@@ -23,7 +26,7 @@ const dbPromise = openDB(DATABASE_NAME, DATABASE_VERSION, {
 const Database = {
   async putStory(story) {
     if (!story || !story.id) {
-      throw new Error('`id` is required to save a story.');
+      throw new Error("`id` is required to save a story.");
     }
     return (await dbPromise).put(SAVED_STORE, story);
   },

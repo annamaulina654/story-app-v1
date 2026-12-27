@@ -31,19 +31,19 @@ export default class SavedPresenter {
           story.description.toLowerCase().includes(keyword);
         const hasLocation = story.lat != null && story.lon != null;
         const matchesFilter =
-          filter === 'all' ||
-          (filter === 'with-location' && hasLocation) ||
-          (filter === 'without-location' && !hasLocation);
+          filter === "all" ||
+          (filter === "with-location" && hasLocation) ||
+          (filter === "without-location" && !hasLocation);
         return matchesQuery && matchesFilter;
       })
       .sort((a, b) => {
         switch (sort) {
-          case 'oldest':
+          case "oldest":
             return new Date(a.createdAt) - new Date(b.createdAt);
-          case 'name-asc':
-            return a.name.localeCompare(b.name, 'id');
-          case 'name-desc':
-            return b.name.localeCompare(a.name, 'id');
+          case "name-asc":
+            return a.name.localeCompare(b.name, "id");
+          case "name-desc":
+            return b.name.localeCompare(a.name, "id");
           default:
             return new Date(b.createdAt) - new Date(a.createdAt);
         }

@@ -99,7 +99,10 @@ export async function storeNewStory({ description, photo, lat, lon }) {
   };
 }
 
-export async function subscribePushNotification({ endpoint, keys: { p256dh, auth } }) {
+export async function subscribePushNotification({
+  endpoint,
+  keys: { p256dh, auth },
+}) {
   const accessToken = getAccessToken();
   const data = JSON.stringify({
     endpoint,
