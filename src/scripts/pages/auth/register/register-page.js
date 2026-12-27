@@ -1,5 +1,6 @@
 import RegisterPresenter from "./register-presenter";
 import * as DicodingStoryAPI from "../../../data/api";
+import { generateAuthPanelTemplate } from "../../../templates";
 import Swal from "sweetalert2";
 
 export default class RegisterPage {
@@ -8,11 +9,9 @@ export default class RegisterPage {
   async render() {
     return `
       <section class="auth-container">
+        ${generateAuthPanelTemplate()}
         <article class="auth-card">
           <div class="auth-header">
-            <div class="auth-icon-box">
-              <i class="fas fa-user-plus"></i>
-            </div>
             <h1 class="auth-title">Buat Akun Baru</h1>
             <p class="auth-subtitle">Bergabunglah dan mulai bagikan cerita inspiratifmu ke dunia.</p>
           </div>
@@ -24,6 +23,7 @@ export default class RegisterPage {
                 id="name-input" 
                 type="text" 
                 name="name" 
+                autocomplete="name"
                 placeholder="Masukkan nama lengkap Anda" 
                 required
               >
@@ -38,6 +38,7 @@ export default class RegisterPage {
                 id="email-input" 
                 type="email" 
                 name="email" 
+                autocomplete="email"
                 placeholder="nama@email.com" 
                 required
               >
@@ -52,6 +53,7 @@ export default class RegisterPage {
                 id="password-input" 
                 type="password" 
                 name="password" 
+                autocomplete="new-password"
                 placeholder="Minimal 8 karakter" 
                 minlength="8" 
                 required
@@ -170,7 +172,7 @@ export default class RegisterPage {
       icon: "error",
       title: "Gagal Mendaftar",
       text: message,
-      confirmButtonColor: "#ef4444",
+      confirmButtonColor: "#bf2636",
     });
   }
 

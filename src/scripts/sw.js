@@ -12,24 +12,6 @@ precacheAndRoute(manifest, {
  
 registerRoute(
   ({ url }) => {
-    return url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
-  },
-  new CacheFirst({
-    cacheName: 'google-fonts',
-    plugins: [new CacheableResponsePlugin({ statuses: [0, 200] })],
-  }),
-);
-registerRoute(
-  ({ url }) => {
-    return url.origin === 'https://cdnjs.cloudflare.com' || url.origin.includes('fontawesome');
-  },
-  new CacheFirst({
-    cacheName: 'fontawesome',
-    plugins: [new CacheableResponsePlugin({ statuses: [0, 200] })],
-  }),
-);
-registerRoute(
-  ({ url }) => {
     return url.origin === 'https://ui-avatars.com';
   },
   new CacheFirst({

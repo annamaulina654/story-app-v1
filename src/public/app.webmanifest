@@ -6,8 +6,8 @@
   "short_name": "StoryApp",
   "description": "StoryApp adalah aplikasi berbagi cerita berbasis lokasi yang memungkinkan pengguna mengunggah pengalaman, kejadian, atau informasi di sekitar mereka secara real-time. Dengan aplikasi ini, pengguna dapat saling berinteraksi dan mendapatkan informasi terkini dengan lebih cepat dan mudah.",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#4f46e5",
+  "background_color": "#f7f7fc",
+  "theme_color": "#5b34c9",
   "icons": [
     {
       "src": "images/icons/icon-x144.png",

@@ -43,7 +43,8 @@ class App {
 
   _setupDrawer() {
     this.#drawerButton.addEventListener("click", () => {
-      this.#navigationDrawer.classList.toggle("open");
+      const isOpen = this.#navigationDrawer.classList.toggle("open");
+      this.#drawerButton.setAttribute("aria-expanded", String(isOpen));
     });
 
     document.body.addEventListener("click", (event) => {
@@ -51,15 +52,33 @@ class App {
         !this.#navigationDrawer.contains(event.target) &&
         !this.#drawerButton.contains(event.target)
       ) {
-        this.#navigationDrawer.classList.remove("open");
+        this._closeDrawer();
       }
 
       this.#navigationDrawer.querySelectorAll("a").forEach((link) => {
         if (link.contains(event.target)) {
-          this.#navigationDrawer.classList.remove("open");
+          this._closeDrawer();
         }
       });
     });
+  }
+
+  _closeDrawer() {
+    this.#navigationDrawer.classList.remove("open");
+    this.#drawerButton.setAttribute("aria-expanded", "false");
+  }
+
+  _markActiveLink() {
+    const route = getActiveRoute();
+    this.#navigationDrawer.querySelectorAll("a").forEach((link) => {
+      if (link.getAttribute("href") === `#${route}`) {
+        link.setAttribute("aria-current", "page");
+      }
+    });
+    document.body.classList.toggle(
+      "auth-page",
+      ["/login", "/register"].includes(route),
+    );
   }
 
   _renderNavigation() {
@@ -88,6 +107,8 @@ class App {
       } else {
         navlist.innerHTML = generateUnauthenticatedNavigationListTemplate();
       }
+
+      this._markActiveLink();
 
       console.log("Navigasi berhasil di-render ke layar!");
     } catch (error) {
@@ -144,6 +165,7 @@ class App {
 
       const updateDOM = async () => {
         this.#content.innerHTML = await page.render();
+        window.scrollTo(0, 0);
       };
 
       if (document.startViewTransition) {

@@ -18,21 +18,23 @@ export default class HomePage {
 
   async render() {
     return `
-      <section>
+      <div class="home-layout">
+      <section class="home-map" aria-label="Peta cerita">
         <div class="reports-list__map__container">
           <div id="map" class="reports-list__map"></div>
           <div id="map-loading-container"></div>
         </div>
       </section>
 
-      <section class="container">
-        <h1 class="section-title">Daftar Cerita</h1>
+      <section class="home-feed">
+        <h1 class="section-title">Cerita Terbaru</h1>
 
         <div class="reports-list__container">
           <div id="reports-list"></div>
           <div id="reports-list-loading-container"></div>
         </div>
       </section>
+      </div>
     `;
   }
 
@@ -66,13 +68,17 @@ export default class HomePage {
   }
 
   #bindSaveButtons() {
-    const container = document.querySelector("#reports-list .stories-list-container");
+    const container = document.querySelector(
+      "#reports-list .stories-list-container",
+    );
 
     container.addEventListener("click", (event) => {
       const button = event.target.closest(".save-story-button");
       if (!button || button.disabled) return;
 
-      const story = this.#stories.find((item) => item.id === button.dataset.storyid);
+      const story = this.#stories.find(
+        (item) => item.id === button.dataset.storyid,
+      );
       if (story) this.#presenter.saveStory(story);
     });
   }
@@ -99,7 +105,11 @@ export default class HomePage {
   }
 
   saveStoryFailed() {
-    Swal.fire({ icon: "error", title: "Gagal", text: "Cerita gagal disimpan." });
+    Swal.fire({
+      icon: "error",
+      title: "Gagal",
+      text: "Cerita gagal disimpan.",
+    });
   }
 
   addStoryMarker({ name, description, lat, lon }) {

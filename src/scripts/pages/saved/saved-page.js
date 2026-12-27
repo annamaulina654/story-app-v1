@@ -14,7 +14,7 @@ export default class SavedPage {
 
   async render() {
     return `
-      <section class="container">
+      <section class="container saved-page">
         <h1 class="section-title">Cerita Tersimpan</h1>
 
         <section aria-labelledby="outbox-title" id="outbox-section" class="saved-outbox" hidden>
@@ -154,7 +154,7 @@ export default class SavedPage {
       showCancelButton: true,
       confirmButtonText: 'Hapus',
       cancelButtonText: 'Batal',
-      confirmButtonColor: '#ef4444',
+      confirmButtonColor: '#bf2636',
     });
     return isConfirmed;
   }

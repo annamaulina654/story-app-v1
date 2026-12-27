@@ -1,6 +1,7 @@
 import LoginPresenter from "./login-presenter";
 import * as DicodingStoryAPI from "../../../data/api";
 import * as AuthModel from "../../../utils/auth";
+import { generateAuthPanelTemplate } from "../../../templates";
 import Swal from "sweetalert2";
 
 export default class LoginPage {
@@ -9,11 +10,9 @@ export default class LoginPage {
   async render() {
     return `
       <section class="auth-container">
+        ${generateAuthPanelTemplate()}
         <article class="auth-card">
           <div class="auth-header">
-            <div class="auth-icon-box">
-              <i class="fas fa-user-circle"></i>
-            </div>
             <h1 class="auth-title">Selamat Datang!</h1>
             <p class="auth-subtitle">Masuk untuk mulai membagikan momen berhargamu.</p>
           </div>
@@ -25,6 +24,7 @@ export default class LoginPage {
                 id="email-input" 
                 type="email" 
                 name="email" 
+                autocomplete="email"
                 placeholder="nama@email.com" 
                 required
               >
@@ -39,6 +39,7 @@ export default class LoginPage {
                 id="password-input" 
                 type="password" 
                 name="password" 
+                autocomplete="current-password"
                 placeholder="Minimal 8 karakter" 
                 minlength="8" 
                 required
@@ -141,7 +142,7 @@ export default class LoginPage {
       icon: "error",
       title: "Gagal Masuk",
       text: message,
-      confirmButtonColor: "#ef4444",
+      confirmButtonColor: "#bf2636",
     });
   }
 

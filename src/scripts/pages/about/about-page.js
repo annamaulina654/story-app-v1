@@ -1,14 +1,10 @@
 export default class AboutPage {
   async render() {
     return `
-      <section class="about-header-section">
-        <div class="container text-center">
-          <h1 class="about-title">Tentang Aplikasi</h1>
-          <p class="about-subtitle">Mengenal lebih dekat platform berbagi cerita ini.</p>
-        </div>
-      </section>
+      <section class="container page-narrow">
+        <h1>Tentang StoryApp</h1>
+        <p class="page-intro">Mengenal lebih dekat platform berbagi cerita ini.</p>
 
-      <section class="container" style="padding-bottom: 50px;">
         <div class="about-wrapper">
           <div class="about-content">
             <h2>Misi</h2>
@@ -17,8 +13,6 @@ export default class AboutPage {
               untuk berbagi momen, foto, dan cerita inspiratif mereka ke seluruh dunia.
             </p>
           </div>
-
-          <hr class="about-divider">
 
           <div class="about-developer">
             <h2>Dikembangkan Oleh</h2>
@@ -29,7 +23,7 @@ export default class AboutPage {
               <div class="developer-info">
                 <h3>Developer Aplikasi</h3>
                 <p class="developer-role">Mahasiswa Sistem Informasi</p>
-                <p class="developer-univ">Universitas Trunodjoyo Madura</p>
+                <p class="developer-univ">Universitas Trunojoyo Madura</p>
                 <p class="developer-bio">
                   Pengembang web yang antusias dalam mengeksplorasi teknologi modern dan 
                   selalu bersemangat membangun antarmuka 

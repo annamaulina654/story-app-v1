@@ -17,17 +17,10 @@ export default class NewPage {
 
   async render() {
     return `
-      <section class="new-story-header">
-        <div class="container text-center">
-          <h1 class="new-story-title">Bagikan Momen Anda</h1>
-          <p class="new-story-description">
-            Ceritakan pengalaman menarik Anda kepada dunia.<br>
-            Unggah foto terbaik dan berikan cerita yang menginspirasi.
-          </p>
-        </div>
-      </section>
-    
-      <section class="container" style="padding-bottom: 50px;">
+      <section class="container page-narrow">
+        <h1>Buat Cerita</h1>
+        <p class="page-intro">Tulis ceritanya, tambahkan satu foto, lalu tandai lokasinya di peta.</p>
+
         <div class="new-form-wrapper">
           <form id="new-form" class="new-story-form" novalidate>
             
@@ -73,7 +66,7 @@ export default class NewPage {
   
                 <div class="new-form__camera__tools">
                   <select id="camera-select" aria-label="Pilih kamera" class="camera-dropdown"></select>
-                  <button id="camera-take-button" class="btn" type="button" style="width: 100%;">
+                  <button id="camera-take-button" class="btn" type="button">
                     <i class="fas fa-camera-retro"></i> Jepret
                   </button>
                 </div>
@@ -83,8 +76,8 @@ export default class NewPage {
             </div>
 
             <div class="form-control">
-              <p><i class="fas fa-map-marker-alt"></i> Lokasi (Opsional)</p>
-              <p class="form-help-text">Geser pin pada peta untuk menyesuaikan lokasi kejadian.</p>
+              <p class="field-title"><i class="fas fa-map-marker-alt"></i> Lokasi (Opsional)</p>
+              <p class="form-help-text">Geser peta atau klik sebuah titik untuk memindahkan pin.</p>
               
               <div class="map-location-container">
                 <div class="new-form__location__map__container">
@@ -95,11 +88,11 @@ export default class NewPage {
                 <div class="coordinate-inputs">
                   <div class="coord-group">
                     <label for="latitude">Latitude</label>
-                    <input type="text" name="latitude" id="latitude" readonly style="background-color: #f1f5f9; cursor: not-allowed; color: #475569;">
+                    <input type="text" name="latitude" id="latitude" readonly>
                   </div>
                   <div class="coord-group">
                     <label for="longitude">Longitude</label>
-                    <input type="text" name="longitude" id="longitude" readonly style="background-color: #f1f5f9; cursor: not-allowed; color: #475569;">
+                    <input type="text" name="longitude" id="longitude" readonly>
                   </div>
                 </div>
               </div>
@@ -215,7 +208,7 @@ export default class NewPage {
       icon: "warning",
       title: "Foto Belum Ada",
       text: "Tolong sertakan 1 foto terbaik untuk cerita Anda!",
-      confirmButtonColor: "#4f46e5",
+      confirmButtonColor: "#5b34c9",
     });
   }
 
@@ -224,7 +217,7 @@ export default class NewPage {
       icon: "error",
       title: "Ukuran Terlalu Besar",
       text: "Maaf, ukuran foto maksimal adalah 1MB.",
-      confirmButtonColor: "#4f46e5",
+      confirmButtonColor: "#5b34c9",
     });
   }
 
@@ -365,7 +358,7 @@ export default class NewPage {
       icon: "error",
       title: "Gagal Mengunggah cerita",
       text: message,
-      confirmButtonColor: "#ef4444",
+      confirmButtonColor: "#bf2636",
     });
   }
 

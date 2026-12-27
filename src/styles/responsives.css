@@ -1,97 +1,94 @@
-/* =======================================================
-   TABLET RESPONSIVE (min-width: 768px)
-   ======================================================= */
-@media screen and (min-width: 768px) {
-  /* Forms */
-  form .form-buttons {
-    flex-direction: row;
-    align-items: center;
-    gap: 15px;
+@media screen and (min-width: 640px) {
+  .container {
+    padding-inline: 32px;
   }
 
-  .file-upload-actions {
-    flex-direction: row;
+  .home-feed {
+    padding: 36px 32px 0;
   }
 
-  /* Story Lists */
-  .stories-list-container,
-  .reports-list {
-    grid-template-columns: repeat(2, 1fr);
+  .stories-list-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Detail Pages */
-  .story-detail-image,
-  .report-detail__images {
-    height: 450px;
+  .saved-controls {
+    grid-template-columns: 2fr 1fr 1fr;
   }
 
-  /* About Page */
-  .developer-card {
-    flex-direction: row;
-    text-align: left;
+  .new-form__camera__tools {
+    grid-template-columns: 1fr auto;
   }
 }
 
-/* =======================================================
-   DESKTOP RESPONSIVE (min-width: 1024px)
-   ======================================================= */
 @media screen and (min-width: 1024px) {
-  /* General Container */
-  .container {
-    max-width: 1200px;
+  .drawer-button {
+    display: none;
   }
 
-  /* Navigation Bar Reset (From Sidebar to Topbar) */
   .navigation-drawer {
-    min-height: auto;
-    width: auto;
+    position: static;
+    flex: 1;
     padding: 0;
-    background-color: transparent;
-    flex-grow: 1;
     flex-direction: row;
     justify-content: space-between;
-    position: static;
-    transform: translateX(0);
+    align-items: center;
+    border: 0;
+    box-shadow: none;
     opacity: 1;
+    visibility: visible;
+    transform: none;
   }
 
   .navigation-drawer__navlist-main,
   .navigation-drawer__navlist {
     flex-direction: row;
     align-items: center;
-    gap: 20px;
   }
 
-  /* Menyembunyikan tombol hamburger */
-  .drawer-button {
-    display: none;
+  .navigation-drawer .btn {
+    width: auto;
   }
 
-  /* Story Lists */
-  .stories-list-container,
-  .reports-list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    .home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
   }
 
-  /* Detail Pages */
-  .story-detail-image,
-  .report-detail__images {
-    height: 550px;
-  }
-}
-
-/* =======================================================
-   MOBILE TWEAKS (max-width: 768px)
-   ======================================================= */
-@media screen and (max-width: 768px) {
-  /* Memastikan elemen about tetap rapi di layar kecil */
-  .developer-card {
-    flex-direction: column;
-    text-align: center;
+  .home-map {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + 1px);
   }
 
-  .new-form-wrapper {
-    padding: 20px; /* Padding form dikurangi agar lebih lega di HP */
+  .reports-list__map__container {
+    height: calc(100vh - var(--header-height) - 1px);
+  }
+
+  .home-feed {
+    max-width: 960px;
+    padding: 40px 40px 0;
+  }
+
+  .saved-page .stories-list-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .story-detail-main {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .auth-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth-panel {
+    padding: 72px 64px;
+  }
+
+  .auth-card {
+    align-self: center;
+    padding-block: 48px;
   }
 }
