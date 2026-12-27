@@ -55,59 +55,59 @@
   "screenshots": [
     {
       "src": "images/screenshots/StoryApp_001.png",
-      "sizes": "1346x619",
+      "sizes": "1350x633",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Peta sebaran cerita di desktop"
+      "label": "Peta dan daftar cerita di desktop"
     },
     {
       "src": "images/screenshots/StoryApp_002.png",
-      "sizes": "1346x619",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Daftar cerita di desktop"
-    },
-    {
-      "src": "images/screenshots/StoryApp_003.png",
-      "sizes": "1346x619",
+      "sizes": "1350x633",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Detail cerita di desktop"
     },
     {
-      "src": "images/screenshots/StoryApp_004.png",
-      "sizes": "1346x619",
+      "src": "images/screenshots/StoryApp_003.png",
+      "sizes": "1350x633",
       "type": "image/png",
       "form_factor": "wide",
       "label": "Formulir cerita baru di desktop"
     },
     {
+      "src": "images/screenshots/StoryApp_004.png",
+      "sizes": "1350x633",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Halaman masuk di desktop"
+    },
+    {
       "src": "images/screenshots/StoryApp_005.png",
-      "sizes": "832x1792",
+      "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Peta sebaran cerita di ponsel"
+      "label": "Halaman masuk di ponsel"
     },
     {
       "src": "images/screenshots/StoryApp_006.png",
-      "sizes": "832x1792",
+      "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Daftar cerita di ponsel"
+      "label": "Halaman daftar di ponsel"
     },
     {
       "src": "images/screenshots/StoryApp_007.png",
-      "sizes": "832x1792",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Detail cerita di ponsel"
-    },
-    {
-      "src": "images/screenshots/StoryApp_008.png",
-      "sizes": "832x1792",
+      "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "Formulir cerita baru di ponsel"
+    },
+    {
+      "src": "images/screenshots/StoryApp_008.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Cerita tersimpan di ponsel"
     }
   ],
   "shortcuts": [
