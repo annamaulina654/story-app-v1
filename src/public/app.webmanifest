@@ -1,0 +1,149 @@
+{
+  "id": "/",
+  "start_url": "./#/",
+  "scope": "./",
+  "name": "StoryApp",
+  "short_name": "StoryApp",
+  "description": "StoryApp adalah aplikasi berbagi cerita berbasis lokasi yang memungkinkan pengguna mengunggah pengalaman, kejadian, atau informasi di sekitar mereka secara real-time. Dengan aplikasi ini, pengguna dapat saling berinteraksi dan mendapatkan informasi terkini dengan lebih cepat dan mudah.",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "images/icons/icon-x144.png",
+      "type": "image/png",
+      "sizes": "144x144",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/icon-x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/icon-x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icons/maskable-icon-x48.png",
+      "type": "image/png",
+      "sizes": "48x48",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/icons/maskable-icon-x96.png",
+      "type": "image/png",
+      "sizes": "96x96",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/icons/maskable-icon-x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/icons/maskable-icon-x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "images/screenshots/StoryApp_001.png",
+      "sizes": "1346x619",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Peta sebaran cerita di desktop"
+    },
+    {
+      "src": "images/screenshots/StoryApp_002.png",
+      "sizes": "1346x619",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Daftar cerita di desktop"
+    },
+    {
+      "src": "images/screenshots/StoryApp_003.png",
+      "sizes": "1346x619",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Detail cerita di desktop"
+    },
+    {
+      "src": "images/screenshots/StoryApp_004.png",
+      "sizes": "1346x619",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Formulir cerita baru di desktop"
+    },
+    {
+      "src": "images/screenshots/StoryApp_005.png",
+      "sizes": "832x1792",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Peta sebaran cerita di ponsel"
+    },
+    {
+      "src": "images/screenshots/StoryApp_006.png",
+      "sizes": "832x1792",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Daftar cerita di ponsel"
+    },
+    {
+      "src": "images/screenshots/StoryApp_007.png",
+      "sizes": "832x1792",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Detail cerita di ponsel"
+    },
+    {
+      "src": "images/screenshots/StoryApp_008.png",
+      "sizes": "832x1792",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Formulir cerita baru di ponsel"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cerita Baru",
+      "short_name": "Baru",
+      "description": "Membuat cerita baru.",
+      "url": "./?source=pwa#/new",
+      "icons": [
+        {
+          "src": "images/icons/add-x512.png",
+          "type": "image/png",
+          "sizes": "512x512"
+        }
+      ]
+    },
+    {
+      "name": "Cerita Tersimpan",
+      "short_name": "Tersimpan",
+      "description": "Lihat cerita tersimpan dan antrean offline.",
+      "url": "./?source=pwa#/saved",
+      "icons": [
+        {
+          "src": "images/icons/draft-x512.png",
+          "type": "image/png",
+          "sizes": "512x512"
+        }
+      ]
+    }
+  ],
+  "lang": "id",
+  "dir": "ltr",
+  "orientation": "any",
+  "categories": [
+    "social",
+    "lifestyle",
+    "photo"
+  ]
+}

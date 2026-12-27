@@ -3,14 +3,18 @@ import {
   generateStoryItemTemplate,
   generateStoriesListEmptyTemplate,
   generateStoriesListErrorTemplate,
+  escapeHtml,
 } from "../../templates";
 import HomePresenter from "./home-presenter";
 import Map from "../../utils/map";
 import * as DicodingStoryAPI from "../../data/api";
+import Database from "../../data/database";
+import Swal from "sweetalert2";
 
 export default class HomePage {
   #presenter = null;
   #map = null;
+  #stories = [];
 
   async render() {
     return `
@@ -36,6 +40,7 @@ export default class HomePage {
     this.#presenter = new HomePresenter({
       view: this,
       model: DicodingStoryAPI,
+      dbModel: Database,
     });
 
     await this.#presenter.initialGalleryAndMap();
@@ -47,6 +52,8 @@ export default class HomePage {
       return;
     }
 
+    this.#stories = stories;
+
     const html = stories.reduce((accumulator, story) => {
       return accumulator.concat(generateStoryItemTemplate(story));
     }, "");
@@ -54,12 +61,55 @@ export default class HomePage {
     document.getElementById("reports-list").innerHTML = `
       <div class="stories-list-container">${html}</div>
     `;
+
+    this.#bindSaveButtons();
   }
 
-  addMapMarker(coordinate, markerOptions, popupOptions) {
-    if (this.#map) {
-      this.#map.addMarker(coordinate, markerOptions, popupOptions);
-    }
+  #bindSaveButtons() {
+    const container = document.querySelector("#reports-list .stories-list-container");
+
+    container.addEventListener("click", (event) => {
+      const button = event.target.closest(".save-story-button");
+      if (!button || button.disabled) return;
+
+      const story = this.#stories.find((item) => item.id === button.dataset.storyid);
+      if (story) this.#presenter.saveStory(story);
+    });
+  }
+
+  markStorySaved(id) {
+    const button = [...document.querySelectorAll(".save-story-button")].find(
+      (item) => item.dataset.storyid === id,
+    );
+    if (!button) return;
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-bookmark"></i> Tersimpan';
+  }
+
+  saveStorySuccessfully() {
+    Swal.fire({
+      toast: true,
+      position: "top-end",
+      icon: "success",
+      title: "Cerita disimpan ke perangkat",
+      showConfirmButton: false,
+      timer: 1800,
+    });
+  }
+
+  saveStoryFailed() {
+    Swal.fire({ icon: "error", title: "Gagal", text: "Cerita gagal disimpan." });
+  }
+
+  addStoryMarker({ name, description, lat, lon }) {
+    if (!this.#map) return;
+
+    this.#map.addMarker(
+      [lat, lon],
+      { alt: `Lokasi cerita dari ${name}` },
+      { content: `<b>${escapeHtml(name)}</b><br>${escapeHtml(description)}` },
+    );
   }
 
   populateStoriesListEmpty() {

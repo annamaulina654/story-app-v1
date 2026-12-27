@@ -2,10 +2,12 @@ import DetailPresenter from "./detail-presenter";
 import { parseActivePathname } from "../../routes/url-parser";
 import Map from "../../utils/map";
 import * as DicodingStoryAPI from "../../data/api";
+import Database from "../../data/database";
 import {
   generateLoaderAbsoluteTemplate,
   generateStoryDetailTemplate,
   generateStoryDetailErrorTemplate,
+  escapeHtml,
 } from "../../templates";
 
 export default class DetailPage {
@@ -27,6 +29,7 @@ export default class DetailPage {
     this.#presenter = new DetailPresenter(parseActivePathname().id, {
       view: this,
       apiModel: DicodingStoryAPI,
+      dbModel: Database,
     });
 
     this.#presenter.showStoryDetail();
@@ -52,7 +55,7 @@ export default class DetailPage {
 
       const coordinate = [lat, lon];
       const markerOptions = { alt: `Lokasi cerita ${name}` };
-      const popupOptions = { content: `Lokasi cerita <b>${name}</b>` };
+      const popupOptions = { content: `Lokasi cerita <b>${escapeHtml(name)}</b>` };
 
       this.#map.addMarker(coordinate, markerOptions, popupOptions);
     } catch (error) {

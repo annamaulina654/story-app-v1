@@ -1,6 +1,7 @@
 import NewPresenter from "./new-presenter";
 import { convertBase64ToBlob } from "../../utils";
 import * as DicodingStoryAPI from "../../data/api";
+import Database from "../../data/database";
 import { generateLoaderAbsoluteTemplate } from "../../templates";
 import Camera from "../../utils/camera";
 import Map from "../../utils/map";
@@ -71,7 +72,7 @@ export default class NewPage {
                 <canvas id="camera-canvas" class="new-form__camera__canvas" style="display:none;"></canvas>
   
                 <div class="new-form__camera__tools">
-                  <select id="camera-select" class="camera-dropdown"></select>
+                  <select id="camera-select" aria-label="Pilih kamera" class="camera-dropdown"></select>
                   <button id="camera-take-button" class="btn" type="button" style="width: 100%;">
                     <i class="fas fa-camera-retro"></i> Jepret
                   </button>
@@ -82,7 +83,7 @@ export default class NewPage {
             </div>
 
             <div class="form-control">
-              <label><i class="fas fa-map-marker-alt"></i> Lokasi (Opsional)</label>
+              <p><i class="fas fa-map-marker-alt"></i> Lokasi (Opsional)</p>
               <p class="form-help-text">Geser pin pada peta untuk menyesuaikan lokasi kejadian.</p>
               
               <div class="map-location-container">
@@ -120,6 +121,7 @@ export default class NewPage {
     this.#presenter = new NewPresenter({
       view: this,
       model: DicodingStoryAPI,
+      dbModel: Database,
     });
     this.#takenPhoto = null;
 
@@ -342,6 +344,19 @@ export default class NewPage {
       timer: 2000,
     }).then(() => {
       location.hash = "/";
+    });
+  }
+
+  storedOffline() {
+    this.clearForm();
+
+    Swal.fire({
+      icon: "info",
+      title: "Disimpan Offline",
+      text: "Anda sedang offline. Cerita akan dikirim otomatis saat koneksi kembali.",
+      confirmButtonText: "Lihat antrean",
+    }).then(() => {
+      location.hash = "#/saved";
     });
   }
 

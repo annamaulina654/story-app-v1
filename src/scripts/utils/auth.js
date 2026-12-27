@@ -1,5 +1,6 @@
 import { getActiveRoute } from "../routes/url-parser";
 import { ACCESS_TOKEN_KEY } from "../config";
+import Database from "../data/database";
 
 export function getAccessToken() {
   try {
@@ -19,6 +20,7 @@ export function getAccessToken() {
 export function saveAccessToken(token) {
   try {
     localStorage.setItem(ACCESS_TOKEN_KEY, token);
+    Database.setMeta(ACCESS_TOKEN_KEY, token).catch(console.error);
     return true;
   } catch (error) {
     console.error("saveAccessToken: error:", error);
@@ -29,6 +31,7 @@ export function saveAccessToken(token) {
 export function removeAccessToken() {
   try {
     localStorage.removeItem(ACCESS_TOKEN_KEY);
+    Database.deleteMeta(ACCESS_TOKEN_KEY).catch(console.error);
     return true;
   } catch (error) {
     console.error("removeAccessToken: error:", error);

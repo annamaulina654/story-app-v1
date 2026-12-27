@@ -97,6 +97,8 @@ class App {
 
   async #setupPushNotification() {
     const pushNotificationTools = document.getElementById('push-notification-tools');
+    if (!pushNotificationTools) return;
+
     const isSubscribed = await isCurrentPushSubscriptionAvailable();
  
     if (isSubscribed) {
@@ -121,6 +123,10 @@ class App {
   async renderPage() {
     this._renderNavigation();
 
+    if (isServiceWorkerAvailable()) {
+      this.#setupPushNotification().catch(console.error);
+    }
+
     try {
       const url = getActiveRoute();
       let page = routes[url];
@@ -143,16 +149,13 @@ class App {
       if (document.startViewTransition) {
         const transition = document.startViewTransition(updateDOM);
 
-        await transition.ready;
+        transition.ready.catch(() => {});
+        await transition.updateCallbackDone;
       } else {
         await updateDOM();
       }
 
       await page.afterRender();
-
-      if (isServiceWorkerAvailable()) {
-        this.#setupPushNotification();
-      }
     } catch (error) {
       console.error("Terjadi error saat memuat halaman:", error);
     }

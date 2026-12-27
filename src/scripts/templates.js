@@ -11,6 +11,7 @@ export function generateLoaderAbsoluteTemplate() {
 export function generateMainNavigationListTemplate() {
   return `
     <li><a id="story-list-button" href="#/">Beranda</a></li>
+    <li><a id="saved-button" href="#/saved">Tersimpan</a></li>
     <li><a id="about-button" href="#/about">Tentang</a></li>
 
   `;
@@ -68,22 +69,27 @@ export function generateStoryItemTemplate({
   const dateFormatted = showFormattedDate(createdAt, "id-ID");
 
   return `
-    <article tabindex="0" class="story-item" data-storyid="${id}">
+    <article tabindex="0" class="story-item" data-storyid="${escapeHtml(id)}">
       <div class="story-item__header">
-        <div class="story-item__avatar">${name.charAt(0).toUpperCase()}</div>
+        <div class="story-item__avatar">${escapeHtml(name.charAt(0).toUpperCase())}</div>
         <div class="story-item__author-info">
-          <h2 class="story-item__name">${name}</h2>
+          <h2 class="story-item__name">${escapeHtml(name)}</h2>
           <span class="story-item__date">${dateFormatted}</span>
         </div>
       </div>
       
       <div class="story-item__image-container">
-        <img class="story-item__image" src="${photoUrl}" alt="Foto unggahan ${name}" loading="lazy">
+        <img class="story-item__image" src="${escapeHtml(photoUrl)}" alt="Foto unggahan ${escapeHtml(name)}" loading="lazy">
       </div>
       
       <div class="story-item__body">
-        <p class="story-item__description">${description}</p>
-        <a class="btn btn-outline story-item__read-more" href="#/stories/${id}">Lihat Detail</a>
+        <p class="story-item__description">${escapeHtml(description)}</p>
+        <div class="story-item__actions">
+          <a class="btn btn-outline story-item__read-more" href="#/stories/${escapeHtml(id)}">Lihat Detail</a>
+          <button type="button" class="btn btn-outline save-story-button" data-storyid="${escapeHtml(id)}" aria-label="Simpan cerita ${escapeHtml(name)} ke perangkat">
+            <i class="far fa-bookmark"></i> Simpan
+          </button>
+        </div>
       </div>
     </article>
   `;
@@ -107,21 +113,21 @@ export function generateStoryDetailTemplate({
       </a>
 
       <div class="story-detail-header">
-        <h1 class="story-detail-title">Cerita ${name}</h1>
+        <h1 class="story-detail-title">Cerita ${escapeHtml(name)}</h1>
         <p class="story-detail-date"><i class="fas fa-calendar-alt"></i> Diunggah pada: ${dateFormatted}</p>
       </div>
 
       <div class="story-detail-image-box">
-        <img class="story-detail-image" src="${photoUrl}" alt="Foto dari ${name}">
+        <img class="story-detail-image" src="${escapeHtml(photoUrl)}" alt="Foto dari ${escapeHtml(name)}">
       </div>
 
       <div class="story-detail-content">
         <h2>Deskripsi</h2>
-        <p class="story-detail-description">${description}</p>
+        <p class="story-detail-description">${escapeHtml(description)}</p>
       </div>
 
       ${
-        lat && lon
+        lat != null && lon != null
           ? `
         <div class="story-detail-map-box">
           <h2>Lokasi</h2>
@@ -160,5 +166,69 @@ export function generateUnsubscribeButtonTemplate() {
     <button id="unsubscribe-button" class="btn unsubscribe-button">
       Unsubscribe <i class="fas fa-bell-slash"></i>
     </button>
+  `;
+}
+
+export function escapeHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function generateSavedStoryItemTemplate({ id, name, description, photoUrl, createdAt, lat, lon }) {
+  const dateFormatted = showFormattedDate(createdAt, 'id-ID');
+
+  return `
+    <article tabindex="0" class="story-item" data-storyid="${escapeHtml(id)}">
+      <div class="story-item__header">
+        <div class="story-item__avatar">${escapeHtml(name.charAt(0).toUpperCase())}</div>
+        <div class="story-item__author-info">
+          <h2 class="story-item__name">${escapeHtml(name)}</h2>
+          <span class="story-item__date">${dateFormatted}${lat && lon ? ' · <i class="fas fa-map-marker-alt" aria-label="Memiliki lokasi"></i>' : ''}</span>
+        </div>
+      </div>
+      <div class="story-item__image-container">
+        <img class="story-item__image" src="${escapeHtml(photoUrl)}" alt="Foto unggahan ${escapeHtml(name)}" loading="lazy">
+      </div>
+      <div class="story-item__body">
+        <p class="story-item__description">${escapeHtml(description)}</p>
+        <div class="story-item__actions">
+          <a class="btn btn-outline story-item__read-more" href="#/stories/${escapeHtml(id)}">Lihat Detail</a>
+          <button type="button" class="btn btn-danger delete-saved-button" data-storyid="${escapeHtml(id)}" aria-label="Hapus cerita ${escapeHtml(name)} dari tersimpan">
+            <i class="fas fa-trash"></i> Hapus
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+export function generateOutboxItemTemplate({ tempId, description, createdAt, photoPreviewUrl }) {
+  return `
+    <article class="story-item story-item--pending" data-tempid="${tempId}">
+      <div class="story-item__header">
+        <div class="story-item__avatar"><i class="fas fa-clock"></i></div>
+        <div class="story-item__author-info">
+          <h2 class="story-item__name">Menunggu koneksi</h2>
+          <span class="story-item__date">${showFormattedDate(createdAt, 'id-ID')}</span>
+        </div>
+      </div>
+      ${
+        photoPreviewUrl
+          ? `<div class="story-item__image-container"><img class="story-item__image" src="${photoPreviewUrl}" alt="Pratinjau foto cerita yang belum terkirim"></div>`
+          : ''
+      }
+      <div class="story-item__body">
+        <p class="story-item__description">${escapeHtml(description)}</p>
+        <div class="story-item__actions">
+          <button type="button" class="btn btn-danger delete-outbox-button" data-tempid="${tempId}" aria-label="Batalkan pengiriman cerita ini">
+            <i class="fas fa-trash"></i> Batalkan
+          </button>
+        </div>
+      </div>
+    </article>
   `;
 }

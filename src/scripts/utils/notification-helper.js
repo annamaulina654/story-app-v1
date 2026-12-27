@@ -46,6 +46,7 @@ export async function requestNotificationPermission() {
  
 export async function getPushSubscription() {
   const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration) return null;
   return await registration.pushManager.getSubscription();
 }
  
@@ -80,7 +81,10 @@ export async function subscribe() {
   const successSubscribeMessage = 'Langganan push notification berhasil diaktifkan.';
   let pushSubscription;
   try {
-    const registration = await navigator.serviceWorker.getRegistration();
+    if (!(await navigator.serviceWorker.getRegistration())) {
+      throw new Error('Service worker belum terdaftar.');
+    }
+    const registration = await navigator.serviceWorker.ready;
     pushSubscription = await registration.pushManager.subscribe(generateSubscribeOptions());
  
     const { endpoint, keys } = pushSubscription.toJSON();
@@ -106,8 +110,7 @@ export async function subscribe() {
     console.error('subscribe: error:', error);
     Swal.fire({ icon: 'error', title: 'Gagal', text: failureSubscribeMessage });
  
-    // Undo subscribe to push notification
-    await pushSubscription.unsubscribe();
+    await pushSubscription?.unsubscribe();
   }
 
 }

@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import App from "./pages/app";
 import Camera from "./utils/camera";
 import { registerServiceWorker } from './utils';
+import { setupAutoSync } from './utils/sync';
 
 document.addEventListener("DOMContentLoaded", async () => {
   const app = new App({
@@ -16,6 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   await registerServiceWorker();
+  setupAutoSync();
 
   window.addEventListener("hashchange", async () => {
     Camera.stopAllStreams();

@@ -48,6 +48,7 @@ export default class Map {
         return;
       }
 
+      setTimeout(() => reject(new Error("Geolocation timeout")), 5000);
       navigator.geolocation.getCurrentPosition(resolve, reject, options);
     });
   }
